@@ -62,8 +62,10 @@ export function GlassPanel({
     >
       <header className="flex items-center gap-2.5">
         <div
-          onPointerDown={(e) => controls.start(e)}
-          className="flex min-w-0 flex-1 cursor-grab touch-none items-center gap-2.5 active:cursor-grabbing"
+          onPointerDown={(e) => {
+            if (e.pointerType !== "touch") controls.start(e);
+          }}
+          className="flex min-w-0 flex-1 items-center gap-2.5 lg:cursor-grab lg:active:cursor-grabbing"
         >
           {Icon ? <Icon aria-hidden="true" className="size-5 shrink-0 text-primary drop-shadow-[0_0_6px_var(--holo)]" /> : null}
           <h2 id={titleId} className="truncate text-lg font-semibold leading-tight text-foreground">

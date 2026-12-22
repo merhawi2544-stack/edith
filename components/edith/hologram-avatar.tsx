@@ -40,7 +40,7 @@ export function HologramAvatar({ state, lookToward, density }: Props) {
         <div
           key={i}
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 -translate-x-1/2 [transform-style:preserve-3d]"
+          className="pointer-events-none absolute left-1/2 -translate-x-1/2 max-lg:-translate-y-1/2 [transform-style:preserve-3d]"
           style={{ top: i === 0 ? "40%" : "52%", width: i === 0 ? "92%" : "110%", aspectRatio: "1" }}
         >
           <motion.div

@@ -76,7 +76,7 @@ export function VoiceConsole({ state, onToggleMic, onSubmit, className = "" }: P
       transition={{ duration: 0.6, delay: 0.4, ease: [0.4, 0, 0.2, 1] }}
       className={`z-30 ${className}`}
     >
-      <p role="status" aria-live="polite" className="mb-2 text-center text-xs tracking-[0.2em] text-muted-foreground uppercase">
+      <p role="status" aria-live="polite" className={`mb-2 text-center text-xs tracking-[0.2em] text-muted-foreground uppercase ${state === "idle" ? "max-lg:sr-only" : ""}`}>
         {STATUS[state]}
       </p>
       <form onSubmit={submit} className="glass flex items-center gap-3 rounded-full p-2 pr-3">

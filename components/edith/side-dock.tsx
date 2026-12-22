@@ -60,7 +60,7 @@ export function SideDock({ active, onSelect, className = "" }: Props) {
                 type="button"
                 onClick={() => onSelect(id)}
                 aria-current={isActive ? "page" : undefined}
-                className={`relative flex items-center gap-3 whitespace-nowrap rounded-xl px-3 py-2.5 text-base font-medium transition focus-visible:outline-2 focus-visible:outline-ring lg:w-40 ${
+                className={`relative flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium lg:gap-3 lg:py-2.5 lg:text-base transition focus-visible:outline-2 focus-visible:outline-ring lg:w-40 ${
                   isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                 }`}
               >

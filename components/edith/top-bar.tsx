@@ -45,7 +45,7 @@ export function TopBar({ hologramVisible, onToggleHologram, onOpenSettings, clas
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+      <div className="flex w-full items-center justify-between gap-2 sm:w-auto sm:justify-start sm:gap-3">
         <div className={card}>
           <div>
             <p className="font-mono text-2xl font-medium leading-none text-foreground" suppressHydrationWarning>

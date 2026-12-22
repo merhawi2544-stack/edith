@@ -199,7 +199,7 @@ export function EdithInterface() {
   );
 
   return (
-    <div ref={rootRef} className="edith-backdrop relative min-h-dvh overflow-x-hidden text-foreground">
+    <div ref={rootRef} className="edith-backdrop relative min-h-dvh overflow-x-clip text-foreground">
       <div className="flex min-h-dvh flex-col gap-4 p-3 pb-36 sm:p-4 sm:pb-36 lg:grid lg:grid-cols-[auto_minmax(280px,340px)_minmax(0,1fr)_minmax(300px,380px)] lg:grid-rows-[auto_minmax(0,1fr)] lg:pb-4">
         <TopBar
           className="lg:col-span-4"
@@ -208,11 +208,11 @@ export function EdithInterface() {
           onOpenSettings={() => setSettingsOpen(true)}
         />
 
-        <SideDock active={activeNav} onSelect={handleNav} className="order-1 lg:order-none" />
+        <SideDock active={activeNav} onSelect={handleNav} className="sticky top-2 order-1 lg:static lg:order-none" />
 
-        <main className="relative order-2 flex min-h-[64vh] flex-col items-center lg:order-none lg:min-h-[calc(100dvh-8rem)]">
+        <main className="relative order-2 flex flex-col items-center lg:order-none lg:min-h-[calc(100dvh-8rem)]">
           <h2 className="sr-only">EDITH hologram</h2>
-          <div className="relative w-full flex-1">
+          <div className="relative h-[52svh] min-h-[340px] w-full max-w-md sm:h-[60svh] sm:max-w-lg lg:h-auto lg:min-h-0 lg:max-w-none lg:flex-1">
             {hologramVisible ? (
               <HologramAvatar state={assistant.state} lookToward={hover ?? glance} density={density} />
             ) : (
@@ -236,16 +236,24 @@ export function EdithInterface() {
               />
             </div>
           </div>
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-x-0 bottom-0 z-20 h-36 bg-gradient-to-t from-background via-background/80 to-transparent lg:hidden"
+          />
           <VoiceConsole
             state={assistant.state}
             onToggleMic={assistant.toggleListening}
             onSubmit={assistant.submit}
-            className="fixed inset-x-3 bottom-3 mx-auto max-w-2xl lg:static lg:w-full lg:max-w-xl"
+            className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] mx-auto max-w-2xl lg:static lg:w-full lg:max-w-xl"
           />
         </main>
 
-        <div className="order-3 flex flex-col gap-4 lg:order-none lg:col-start-2 lg:row-start-2">{column(LEFT, "left")}</div>
-        <div className="order-4 flex flex-col gap-4 lg:order-none lg:col-start-4 lg:row-start-2">{column(RIGHT, "right")}</div>
+        <div className="order-3 flex flex-col gap-4 sm:grid sm:grid-cols-2 sm:items-start lg:order-none lg:col-start-2 lg:row-start-2 lg:flex lg:flex-col">
+          {column(LEFT, "left")}
+        </div>
+        <div className="order-4 flex flex-col gap-4 sm:grid sm:grid-cols-2 sm:items-start lg:order-none lg:col-start-4 lg:row-start-2 lg:flex lg:flex-col">
+          {column(RIGHT, "right")}
+        </div>
       </div>
 
       <SettingsPanel
